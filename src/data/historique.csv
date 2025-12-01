@@ -1,0 +1,25 @@
+ID,Action,Utilisateur,Date,Details
+1,Suppression,admin,2025-03-13 21:52:06,Étudiant supprimé : web web
+2,Modification,prof,2025-03-13 22:27:34,Étudiant modifié : bouchra bouchra
+3,Recherche,prof,2025-03-13 22:28:20,Recherche effectuée : ilham (filtre : prenom)
+4,Suppression,admin,2025-03-13 23:40:33,Étudiant supprimé : bouchra bouchra
+5,Suppression,admin,2025-03-13 23:42:59,Étudiant supprimé : elhaddadi ghizlane
+6,Suppression,admin,2025-03-13 23:58:20,Étudiant supprimé : elhaddadi ghizlane
+7,Ajout de matière,admin,2025-03-14 02:33:16,Matière ajoutée : Base de donnees
+8,Ajout de matière,admin,2025-03-14 02:33:23,Matière ajoutée : Python
+9,Ajout de matière,admin,2025-03-14 02:33:36,Matière ajoutée : Math
+10,Ajout de matière,admin,2025-03-14 02:33:46,Matière ajoutée : Java
+11,Suppression,admin,2025-03-14 02:34:08,Étudiant supprimé : khaoula khaoula
+12,Suppression,admin,2025-03-14 02:34:12,Étudiant supprimé : elhaddadi ilham
+13,Recherche,admin,2025-03-14 02:40:02,Recherche effectuée : Python (filtre : matiere)
+14,Modification,admin,2025-03-14 02:49:46,Étudiant modifié : Marzouki laila
+15,Suppression,admin,2025-03-14 21:06:14,Étudiant supprimé : tt tt
+16,Modification,admin,2025-03-14 23:07:06,Étudiant modifié : ttt ttt
+17,Recherche,admin,2025-03-14 23:18:30,Recherche effectuée : elhaddadi (filtre : nom)
+18,Recherche,admin,2025-03-14 23:23:32,Recherche effectuée : elhaddadi (filtre : nom)
+19,Recherche,admin,2025-03-14 23:23:53,Recherche effectuée : ouidani (filtre : nom)
+20,Modification,admin,2025-03-14 23:25:35,Étudiant modifié : elhaddadi ilham
+21,Recherche,proff,2025-03-14 23:51:01,Recherche effectuée : Aamira (filtre : nom)
+22,Ajout de matière,admin,2025-03-15 02:29:02,Matière ajoutée : BDD
+23,Suppression,admin,2025-03-15 03:35:10,Étudiant supprimé : elhaddadi ghizlane
+24,Suppression,admin,2025-04-20 17:02:03,Étudiant supprimé : marouani niama

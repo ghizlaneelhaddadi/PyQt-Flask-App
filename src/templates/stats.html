@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Statistiques{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <!-- Ajouter un conteneur pour contrôler la taille du graphique -->
+        <div style="width: 70%; margin: 0 auto;"> <!-- Ajustez la largeur ici -->
+            <canvas id="myChart" height="450"></canvas> <!-- Ajustez la hauteur ici -->
+        </div>
+    </div>
+</div>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ moyennes | map(attribute='Matière') | list | tojson }},
+            datasets: [{
+                label: 'Moyenne des notes',
+                data: {{ moyennes | map(attribute='Note') | list | tojson }},
+                backgroundColor: 'rgba(156, 39, 176, 0.2)',
+                borderColor: 'rgba(156, 39, 176, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 20
+                }
+            },
+            responsive: true, // Permet au graphique d'être réactif
+            maintainAspectRatio: false // Désactive le maintien du ratio d'aspect
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,12 @@
+ID,Username,Email,CNE,Password,Role
+1,admin,admin@example.com,123456,$2b$12$jEB2cGx3nP9fsiQBRoNg3ecEXyUVwjGmzGoNE3By.kRkIA5Bc7bHi,admin
+2,prof,prof@example.com,654321,$2b$12$lw7r8RO57pTZkq29iIGJ0ebbRD0BYdRh3KZtmdzO/zljpgr3KphSS,professeur
+3,etudiant,etudiant@example.com,789012,etudiant123,etudiant
+5,mamaa,ghizlaneelhaddadi@gmail.com,K130025249,$2b$12$QLLWBPb0LliBiYowDeCDROlXMY2R8sEbaUe/xb/ukdw3uKLTOb5Yq,etudiant
+6,user,user@gmail.com,K139925245,$2b$12$6ncV8E4jlECPksfYyV7L7.PEp0sy4rvHakEzqAT0rUstgIpe6IYC.,etudiant
+7,salma,salma@gmail.com,K130000000,$2b$12$xNH8.wxhE5qF1OlP1kuBluG23ecjuJecmjzR.XcsydD0h1eaVqJD2,etudiant
+8,ttt,ttt@gmail.com,K130025247,$2b$12$BjVBcKLFD8KYfokjgKt2geW9QS6.ku2QExNgHwSEoqUGMZ7PGQnOS,etudiant
+9,proff,prof2@example.com,654322,$2b$12$2Bfg4GfeJ5.tUd1UNykDXuQchQ0iKuj/IFYjY8z5YKPWx/XiF4trS,professeur
+10,salma azouzi,azouzisalma@gmail.com,K130025255,$2b$12$.CU3y.WnpBbByRzG3VD3ku/T.Db28LL.OzMDGNo2qWmDLAGUN8Ena,etudiant
+11,ghizlane elhaddadi,ghizlaneelhaddadi1300@gmail.com,K130025245,$2b$12$2akfZcfr/UZM5P7FpVrshOBMlZuJp9B2jcQuH3J7FoeccjPEcbEra,etudiant
+12,niama,niama@gmail.com,Z215401633,$2b$12$VCLTnDCsCOHkqKLu.eQlRezJ.LCrJcTXFOEZqyWwvxA7/Jk6HfDzy,etudiant

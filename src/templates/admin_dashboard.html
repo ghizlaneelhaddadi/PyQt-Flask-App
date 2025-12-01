@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord Admin{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">        
+        <!-- Bouton pour exporter le tableau de bord -->
+        <div class="mb-4">
+            <a href="{{ url_for('exporter_dashboard_pdf') }}" class="btn btn-primary">
+                <i class="fas fa-download"></i> Exporter le dashboard
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Nombre d'Étudiants</h5>
+                        <p class="card-text">{{ nombre_etudiants }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Moyenne Générale</h5>
+                        <p class="card-text">{{ moyenne_generale | round(2) }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphiques côte à côte : Moyennes par matière et Étudiants par matière -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Moyennes par matière</h5>
+                        <canvas id="moyenneChart" height="280"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Étudiants par matière</h5>
+                        <canvas id="matiereChart" class="small-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphique de répartition des notes en dessous -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Répartition des notes</h5>
+                        <canvas id="noteChart" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Données pour le graphique des notes
+    const noteData = {{ note_data | tojson | safe if note_data else {} }};
+    const noteLabels = Object.keys(noteData);
+    const noteValues = Object.values(noteData);
+
+    // Données pour le graphique des moyennes par matière
+    {% if moyennes %}
+    const moyenneData = {{ moyennes | tojson | safe }};
+    const moyenneLabels = moyenneData.map(item => item['Matière']);
+    const moyenneValues = moyenneData.map(item => item['Note']);
+    {% else %}
+    const moyenneData = [];
+    const moyenneLabels = [];
+    const moyenneValues = [];
+    {% endif %}
+
+    // Données pour le graphique des matières
+    const matiereData = {{ matiere_data | tojson | safe if matiere_data else {} }};
+    const matiereLabels = Object.keys(matiereData);
+    const matiereValues = Object.values(matiereData);
+
+    // Graphique des moyennes par matière
+    const moyenneChart = new Chart(document.getElementById('moyenneChart'), {
+        type: 'bar',
+        data: {
+            labels: moyenneLabels,
+            datasets: [{
+                label: 'Moyenne des notes',
+                data: moyenneValues,
+                backgroundColor: 'rgba(156, 39, 176, 0.2)',
+                borderColor: 'rgba(156, 39, 176, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 20
+                }
+            }
+        }
+    });
+
+    // Graphique des matières
+    const matiereChart = new Chart(document.getElementById('matiereChart'), {
+        type: 'pie',
+        data: {
+            labels: matiereLabels,
+            datasets: [{
+                label: 'Nombre d\'étudiants',
+                data: matiereValues,
+                backgroundColor: [
+                    'rgba(156, 39, 176, 0.2)',
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(54, 162, 235, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(156, 39, 176, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)'
+                ],
+                borderWidth: 1
+            }]
+        }
+    });
+
+    // Graphique des notes
+    const noteChart = new Chart(document.getElementById('noteChart'), {
+        type: 'bar',
+        data: {
+            labels: noteLabels,
+            datasets: [{
+                label: 'Nombre d\'étudiants',
+                data: noteValues,
+                backgroundColor: 'rgba(156, 39, 176, 0.2)',
+                borderColor: 'rgba(156, 39, 176, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+<style>
+    .small-chart {
+        width: 500px !important;
+        height: 500px !important;
+    }
+</style>
+{% endblock %}

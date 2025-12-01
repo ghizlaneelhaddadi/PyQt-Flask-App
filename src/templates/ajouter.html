@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un Étudiant{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 700px; max-height: 500px; margin-top: 40px;">
+    <div class="card-body">
+        <form action="/ajouter" method="POST">
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom :</label>
+                <input type="text" class="form-control" id="nom" name="nom" required>
+            </div>
+            <div class="mb-3">
+                <label for="prenom" class="form-label">Prénom :</label>
+                <input type="text" class="form-control" id="prenom" name="prenom" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email :</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="matiere" class="form-label">Matière :</label>
+                <input type="text" class="form-control" id="matiere" name="matiere" required>
+            </div>
+            <div class="mb-3">
+                <label for="note" class="form-label">Note :</label>
+                <input type="number" class="form-control" id="note" name="note" step="0.1" min="0" max="20" required>
+            </div>
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Historique des Modifications{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="mb-4">Historique des Modifications</h2>
+        <table class="table table-striped table-hover shadow-sm">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Action</th>
+                    <th>Utilisateur</th>
+                    <th>Date</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for action in historique %}
+                <tr>
+                    <td>{{ action['Action'] }}</td>
+                    <td>{{ action['Utilisateur'] }}</td>
+                    <td>{{ action['Date'] }}</td>
+                    <td>{{ action['Details'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

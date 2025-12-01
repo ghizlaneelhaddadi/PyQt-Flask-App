@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        {% if not is_etudiant %}
+        <form action="/rechercher" method="POST">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="recherche" placeholder="Rechercher...">
+                        <select class="form-select" name="filtre">
+                            <option value="nom">Nom</option>
+                            <option value="prenom">Prénom</option>
+                            <option value="matiere">Matière</option>
+                            <option value="note_min">Note minimale</option>
+                            <option value="note_max">Note maximale</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> <!-- Icône de recherche -->
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> <!-- Icône d'actualisation -->
+                    </a>
+                </div>
+            </div>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<table class="table table-striped table-hover shadow-sm">
+    {% if is_etudiant %}
+        <!-- Afficher l'en-tête pour les étudiants -->
+        <thead class="thead-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Matière</th>
+                <th>Note</th>
+            </tr>
+        </thead>
+    {% endif %}
+    <tbody>
+        {% if is_etudiant %}
+            <!-- Affichage pour les étudiants -->
+            {% for etudiant in etudiants %}
+            <tr>
+                <td>{{ etudiant['Nom'] }}</td>
+                <td>{{ etudiant['Prénom'] }}</td>
+                <td>{{ etudiant['Email'] }}</td>
+                <td>{{ etudiant['Matière'] }}</td>
+                <td>{{ etudiant['Note'] }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <!-- Affichage pour les admin et les professeurs -->
+            {% for matiere, etudiants in etudiants_par_matiere.items() %}
+            <tr>
+                <td colspan="5" style="background-color: #f3e5f5; font-weight: bold; text-align: center;">
+                     {{ matiere }}
+                </td>
+            </tr>
+            {% for etudiant in etudiants %}
+            <tr>
+                <td>{{ etudiant['Nom'] }}</td>
+                <td>{{ etudiant['Prénom'] }}</td>
+                <td>{{ etudiant['Email'] }}</td>
+                <td>{{ etudiant['Note'] }}</td>
+                {% if current_user.role in ['admin', 'professeur'] %}
+                <td>
+                    <!-- Bouton Modifier (visible pour admin et professeur) -->
+                    <a href="/modifier/{{ etudiant['ID'] }}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <!-- Bouton Supprimer (visible uniquement pour admin) -->
+                    {% if current_user.role == 'admin' %}
+                    <a href="/supprimer/{{ etudiant['ID'] }}" class="btn btn-danger btn-sm btn-delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}
